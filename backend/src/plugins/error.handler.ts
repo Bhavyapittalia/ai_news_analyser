@@ -16,15 +16,17 @@ export default fp(async (server) => {
         }
         
         if (error instanceof ZodError) {
-            return reply.status(401).send({
+            return reply.status(400).send({
                 success: false,
-                error: "Invalid Input"
+                error: "Validation failed",
+                // zod is providing one powerful feature which will tell frontend that in which particular field validation failed
+                issues: error.issues    
             })
-        }
+        }   
 
         return reply.status(500).send({
             success: false,
-            error: "Internel server error"
+            error: "Internal server error"
         })
     })
 })
