@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "seed:init": "tsx ./src/seeds/init.ts",
     "postinstall": "prisma skills sync || exit 0",
-    "contract:emit": "prisma contract emit"
+    "contract:emit": "prisma contract emit",
+    "db:seed": "tsx src/scripts/seed.ts"
   },
   "keywords": [],
   "author": "",
