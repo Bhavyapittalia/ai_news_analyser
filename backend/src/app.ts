@@ -4,6 +4,7 @@ import { newsAnalysesRoute } from './modules/news_analyses/analyses.route.ts'
 import { ALLENVS } from './config/env.config.ts'
 import { APP_NAME, add, type User } from "@repo/shared" //node-monorepo setup
 import errorHandler from './plugins/error.handler.ts'
+import { healthRoutes } from './modules/health/health.route.ts'
 
 export const buildServer = async () => {
 
@@ -24,14 +25,13 @@ export const buildServer = async () => {
 
     //node-monorepo setup testing code
     console.log(user)
-    console.log(ALLENVS)
 
     // this is not middlware but this will run when any controller or route get's error
     await server.register(errorHandler)
 
     await server.register(userRoutes)
     await server.register(newsAnalysesRoute)
-
+    await server.register(healthRoutes)
 
 
     return server
