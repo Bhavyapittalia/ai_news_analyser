@@ -3,10 +3,11 @@ import postgres from '@prisma/orm-postgres/runtime';
 import { contractFromJson } from '@prisma/orm-postgres/static';
 import type { Contract } from './contract.js';
 import contractJson from './contract.json' with { type: 'json' };
+import { ALLENVS } from '../config/env.config.ts';
 
 export const contract = contractFromJson<Contract>(contractJson);
 
 export const db = postgres({
   contract,
-  url: process.env['DB_URL']!,
+  url: ALLENVS.DB_URL!
 });

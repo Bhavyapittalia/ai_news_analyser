@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.analysis",
+    "label": "Create table \"analysis\"",
+    "summary": "Creates table \"analysis\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "analysis"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"analysis\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"analysis\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"analysis\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"analysis\"",
+        "sql": "CREATE TABLE \"public\".\"analysis\" (\n  \"aiModel\" text NOT NULL,\n  \"confidenceScore\" int4 NOT NULL,\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"edgeCases\" text[] NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"impactScore\" int4 NOT NULL,\n  \"primaryDirection\" text NOT NULL,\n  \"primaryInstrument\" text NOT NULL,\n  \"promptVersion\" text NOT NULL,\n  \"reasoning\" text NOT NULL,\n  \"storyId\" int4 NOT NULL,\n  \"xFactor\" text NOT NULL,\n  PRIMARY KEY (\"id\"),\n  CONSTRAINT \"analysis_edgeCases_elem_not_null_6872ae84\" CHECK (array_position(\"edgeCases\", NULL) IS NULL)\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"analysis\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"analysis\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"analysis\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.article",
+    "label": "Create table \"article\"",
+    "summary": "Creates table \"article\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "article"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"article\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"article\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"article\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"article\"",
+        "sql": "CREATE TABLE \"public\".\"article\" (\n  \"content\" text NOT NULL,\n  \"fetchedAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"publishedAt\" timestamptz(3) NOT NULL,\n  \"sourceId\" int4 NOT NULL,\n  \"storyId\" int4,\n  \"title\" text NOT NULL,\n  \"url\" text NOT NULL,\n  \"urlHash\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"article\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"article\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"article\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.news_analyses",
+    "label": "Create table \"news_analyses\"",
+    "summary": "Creates table \"news_analyses\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "news_analyses"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"news_analyses\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"news_analyses\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"news_analyses\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"news_analyses\"",
+        "sql": "CREATE TABLE \"public\".\"news_analyses\" (\n  \"direct_effect\" character varying(20) NOT NULL,\n  \"direct_impact\" character varying(255) NOT NULL,\n  \"event\" character varying(100) NOT NULL,\n  \"gemini_confidence\" character varying(100) NOT NULL,\n  \"news_id\" SERIAL NOT NULL,\n  \"reasoning\" character varying(255) NOT NULL,\n  CONSTRAINT \"news_anaylses_pkey\" PRIMARY KEY (\"news_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"news_analyses\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"news_analyses\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"news_analyses\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.scenario",
+    "label": "Create table \"scenario\"",
+    "summary": "Creates table \"scenario\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "scenario"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"scenario\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"scenario\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"scenario\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"scenario\"",
+        "sql": "CREATE TABLE \"public\".\"scenario\" (\n  \"analysisId\" int4 NOT NULL,\n  \"direction\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"instrument\" text NOT NULL,\n  \"probability\" float8 NOT NULL,\n  \"reasoning\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"scenario\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"scenario\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"scenario\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.source",
+    "label": "Create table \"source\"",
+    "summary": "Creates table \"source\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"source\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"source\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"source\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"source\"",
+        "sql": "CREATE TABLE \"public\".\"source\" (\n  \"createdAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"isActive\" bool DEFAULT true NOT NULL,\n  \"lastFetchedAt\" timestamptz(3),\n  \"name\" text NOT NULL,\n  \"type\" text NOT NULL,\n  \"url\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"source\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"source\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"source\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.story",
+    "label": "Create table \"story\"",
+    "summary": "Creates table \"story\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "story"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"story\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"story\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"story\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"story\"",
+        "sql": "CREATE TABLE \"public\".\"story\" (\n  \"analysisStatus\" text DEFAULT 'pending' NOT NULL,\n  \"analyzedAt\" timestamptz(3),\n  \"confidenceScore\" int4,\n  \"consistency\" text DEFAULT 'single_source' NOT NULL,\n  \"direction\" text,\n  \"firstSeenAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"headline\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"impactScore\" int4,\n  \"lastSeenAt\" timestamptz(3) DEFAULT (now()) NOT NULL,\n  \"primaryInstrument\" text,\n  \"sourceCount\" int4 DEFAULT 1 NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"story\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"story\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"story\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.users",
+    "label": "Create table \"users\"",
+    "summary": "Creates table \"users\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "users"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"users\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"users\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"users\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"users\"",
+        "sql": "CREATE TABLE \"public\".\"users\" (\n  \"email\" character varying(255),\n  \"name\" character varying(255),\n  \"user_id\" SERIAL NOT NULL,\n  PRIMARY KEY (\"user_id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"users\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"users\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"users\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique.article.article_urlHash_key",
+    "label": "Add unique constraint on \"article\" (urlHash)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "article_urlHash_key",
+        "table": "article"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"article_urlHash_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "article_urlHash_key",
+          "public",
+          "\"public\".\"article\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"article_urlHash_key\" on \"article\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"article_urlHash_key\"",
+        "sql": "ALTER TABLE \"public\".\"article\" ADD CONSTRAINT \"article_urlHash_key\" UNIQUE (\"urlHash\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"article_urlHash_key\" exists on (urlHash)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "article_urlHash_key",
+          "public",
+          "\"public\".\"article\"",
+          "u",
+          "[\"urlHash\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "unique.source.source_name_key",
+    "label": "Add unique constraint on \"source\" (name)",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "unique",
+        "name": "source_name_key",
+        "table": "source"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"source_name_key\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "source_name_key",
+          "public",
+          "\"public\".\"source\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"source_name_key\" on \"source\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add unique constraint \"source_name_key\"",
+        "sql": "ALTER TABLE \"public\".\"source\" ADD CONSTRAINT \"source_name_key\" UNIQUE (\"name\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify unique constraint \"source_name_key\" exists on (name)",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb)) AS \"result\"",
+        "params": [
+          "source_name_key",
+          "public",
+          "\"public\".\"source\"",
+          "u",
+          "[\"name\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.analysis.analysis_storyId_idx_cd452158",
+    "label": "Create index \"analysis_storyId_idx_cd452158\" on \"analysis\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "analysis_storyId_idx_cd452158",
+        "table": "analysis"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"analysis_storyId_idx_cd452158\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"analysis_storyId_idx_cd452158\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"analysis_storyId_idx_cd452158\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"analysis_storyId_idx_cd452158\"",
+        "sql": "CREATE INDEX \"analysis_storyId_idx_cd452158\" ON \"public\".\"analysis\" (\"storyId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"analysis_storyId_idx_cd452158\" exists on \"analysis\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"analysis_storyId_idx_cd452158\"",
+          "i",
+          "I",
+          "\"public\".\"analysis\"",
+          "btree",
+          "[\"storyId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.article.article_publishedAt_idx_36121b91",
+    "label": "Create index \"article_publishedAt_idx_36121b91\" on \"article\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "article_publishedAt_idx_36121b91",
+        "table": "article"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"article_publishedAt_idx_36121b91\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"article_publishedAt_idx_36121b91\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"article_publishedAt_idx_36121b91\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"article_publishedAt_idx_36121b91\"",
+        "sql": "CREATE INDEX \"article_publishedAt_idx_36121b91\" ON \"public\".\"article\" (\"publishedAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"article_publishedAt_idx_36121b91\" exists on \"article\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"article_publishedAt_idx_36121b91\"",
+          "i",
+          "I",
+          "\"public\".\"article\"",
+          "btree",
+          "[\"publishedAt\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.article.article_sourceId_idx_d92a2571",
+    "label": "Create index \"article_sourceId_idx_d92a2571\" on \"article\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "article_sourceId_idx_d92a2571",
+        "table": "article"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"article_sourceId_idx_d92a2571\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"article_sourceId_idx_d92a2571\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"article_sourceId_idx_d92a2571\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"article_sourceId_idx_d92a2571\"",
+        "sql": "CREATE INDEX \"article_sourceId_idx_d92a2571\" ON \"public\".\"article\" (\"sourceId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"article_sourceId_idx_d92a2571\" exists on \"article\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"article_sourceId_idx_d92a2571\"",
+          "i",
+          "I",
+          "\"public\".\"article\"",
+          "btree",
+          "[\"sourceId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.article.article_storyId_idx_cd452158",
+    "label": "Create index \"article_storyId_idx_cd452158\" on \"article\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "article_storyId_idx_cd452158",
+        "table": "article"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"article_storyId_idx_cd452158\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"article_storyId_idx_cd452158\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"article_storyId_idx_cd452158\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"article_storyId_idx_cd452158\"",
+        "sql": "CREATE INDEX \"article_storyId_idx_cd452158\" ON \"public\".\"article\" (\"storyId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"article_storyId_idx_cd452158\" exists on \"article\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"article_storyId_idx_cd452158\"",
+          "i",
+          "I",
+          "\"public\".\"article\"",
+          "btree",
+          "[\"storyId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.scenario.scenario_analysisId_idx_11b47406",
+    "label": "Create index \"scenario_analysisId_idx_11b47406\" on \"scenario\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "scenario_analysisId_idx_11b47406",
+        "table": "scenario"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"scenario_analysisId_idx_11b47406\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"scenario_analysisId_idx_11b47406\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"scenario_analysisId_idx_11b47406\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"scenario_analysisId_idx_11b47406\"",
+        "sql": "CREATE INDEX \"scenario_analysisId_idx_11b47406\" ON \"public\".\"scenario\" (\"analysisId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"scenario_analysisId_idx_11b47406\" exists on \"scenario\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"scenario_analysisId_idx_11b47406\"",
+          "i",
+          "I",
+          "\"public\".\"scenario\"",
+          "btree",
+          "[\"analysisId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.story.story_analysisStatus_idx_47d2f905",
+    "label": "Create index \"story_analysisStatus_idx_47d2f905\" on \"story\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "story_analysisStatus_idx_47d2f905",
+        "table": "story"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"story_analysisStatus_idx_47d2f905\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"story_analysisStatus_idx_47d2f905\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"story_analysisStatus_idx_47d2f905\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"story_analysisStatus_idx_47d2f905\"",
+        "sql": "CREATE INDEX \"story_analysisStatus_idx_47d2f905\" ON \"public\".\"story\" (\"analysisStatus\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"story_analysisStatus_idx_47d2f905\" exists on \"story\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"story_analysisStatus_idx_47d2f905\"",
+          "i",
+          "I",
+          "\"public\".\"story\"",
+          "btree",
+          "[\"analysisStatus\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.story.story_lastSeenAt_idx_b69845da",
+    "label": "Create index \"story_lastSeenAt_idx_b69845da\" on \"story\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "story_lastSeenAt_idx_b69845da",
+        "table": "story"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"story_lastSeenAt_idx_b69845da\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"story_lastSeenAt_idx_b69845da\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"story_lastSeenAt_idx_b69845da\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"story_lastSeenAt_idx_b69845da\"",
+        "sql": "CREATE INDEX \"story_lastSeenAt_idx_b69845da\" ON \"public\".\"story\" (\"lastSeenAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"story_lastSeenAt_idx_b69845da\" exists on \"story\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"story_lastSeenAt_idx_b69845da\"",
+          "i",
+          "I",
+          "\"public\".\"story\"",
+          "btree",
+          "[\"lastSeenAt\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.analysis.analysis_storyId_fkey",
+    "label": "Add foreign key \"analysis_storyId_fkey\" on \"analysis\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "analysis_storyId_fkey",
+        "table": "analysis"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"analysis_storyId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "analysis_storyId_fkey",
+          "public",
+          "\"public\".\"analysis\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"analysis_storyId_fkey\" on \"analysis\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"analysis_storyId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"analysis\"\nADD CONSTRAINT \"analysis_storyId_fkey\"\nFOREIGN KEY (\"storyId\")\nREFERENCES \"public\".\"story\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"analysis_storyId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "analysis_storyId_fkey",
+          "public",
+          "\"public\".\"analysis\"",
+          "f",
+          "[\"storyId\"]",
+          "\"public\".\"story\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.article.article_sourceId_fkey",
+    "label": "Add foreign key \"article_sourceId_fkey\" on \"article\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "article_sourceId_fkey",
+        "table": "article"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"article_sourceId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "article_sourceId_fkey",
+          "public",
+          "\"public\".\"article\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"article_sourceId_fkey\" on \"article\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"article_sourceId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"article\"\nADD CONSTRAINT \"article_sourceId_fkey\"\nFOREIGN KEY (\"sourceId\")\nREFERENCES \"public\".\"source\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"article_sourceId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "article_sourceId_fkey",
+          "public",
+          "\"public\".\"article\"",
+          "f",
+          "[\"sourceId\"]",
+          "\"public\".\"source\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.article.article_storyId_fkey",
+    "label": "Add foreign key \"article_storyId_fkey\" on \"article\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "article_storyId_fkey",
+        "table": "article"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"article_storyId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "article_storyId_fkey",
+          "public",
+          "\"public\".\"article\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"article_storyId_fkey\" on \"article\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"article_storyId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"article\"\nADD CONSTRAINT \"article_storyId_fkey\"\nFOREIGN KEY (\"storyId\")\nREFERENCES \"public\".\"story\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"article_storyId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "article_storyId_fkey",
+          "public",
+          "\"public\".\"article\"",
+          "f",
+          "[\"storyId\"]",
+          "\"public\".\"story\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.scenario.scenario_analysisId_fkey",
+    "label": "Add foreign key \"scenario_analysisId_fkey\" on \"scenario\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "scenario_analysisId_fkey",
+        "table": "scenario"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"scenario_analysisId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "scenario_analysisId_fkey",
+          "public",
+          "\"public\".\"scenario\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "FK \"scenario_analysisId_fkey\" on \"scenario\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"scenario_analysisId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"scenario\"\nADD CONSTRAINT \"scenario_analysisId_fkey\"\nFOREIGN KEY (\"analysisId\")\nREFERENCES \"public\".\"analysis\" (\"id\")"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"scenario_analysisId_fkey\" exists with the planned columns, referenced table and actions",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4 AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"conkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"conrelid\" AND key_attribute.attnum = key_column.attnum) = ($5)::jsonb AND \"c\".\"confrelid\" = to_regclass($6) AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"c\".\"confkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"c\".\"confrelid\" AND key_attribute.attnum = key_column.attnum) = ($7)::jsonb AND \"c\".\"confdeltype\" = $8 AND \"c\".\"confupdtype\" = $9)) AS \"result\"",
+        "params": [
+          "scenario_analysisId_fkey",
+          "public",
+          "\"public\".\"scenario\"",
+          "f",
+          "[\"analysisId\"]",
+          "\"public\".\"analysis\"",
+          "[\"id\"]",
+          "a",
+          "a"
+        ]
+      }
+    ]
+  }
+]
