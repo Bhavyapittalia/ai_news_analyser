@@ -8,8 +8,7 @@
         "strict": true,
         "esModuleInterop": true,
         "skipLibCheck": true,
-        "sourceMap": true,
-        "rewriteRelativeImportExtensions": true,
+        "sourceMap": true
     },
     "include": [
         "src"

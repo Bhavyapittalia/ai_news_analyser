@@ -3,6 +3,8 @@ import { userRoutes } from './modules/user/user.route.ts'
 import { newsAnalysesRoute } from './modules/news_analyses/analyses.route.ts'
 import { ALLENVS } from './config/env.config.ts'
 import { APP_NAME, add, type User } from "@repo/shared" //node-monorepo setup
+import { healthRoutes } from './modules/health/health.route.ts'
+import errorHandler from './plugins/error.handler.ts'
 import errorHandler from './plugins/error.handler.ts'
 
 export const buildServer = async () => {
@@ -26,13 +28,12 @@ export const buildServer = async () => {
     console.log(user)
     console.log(ALLENVS)
 
-    // this is not middlware but this will run when any controller or route get's error
-    await server.register(errorHandler)
-
-    await server.register(userRoutes)
-    await server.register(newsAnalysesRoute)
-
-
+    await Promise.all([
+        server.register(errorHandler),   
+        server.register(userRoutes),
+        server.register(healthRoutes),
+        server.register(newsAnalysesRoute)
+    ])
 
     return server
 }
