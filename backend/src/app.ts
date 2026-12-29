@@ -27,17 +27,24 @@ export const buildServer = async () => {
     console.log(user)
     console.log(ALLENVS)
 
-    try {
-        await server.register(userRoutes)
-        await server.register(healthRoutes)
-        await server.register(news_analyses_route)
+    // try {
+    //     await server.register(userRoutes)
+    //     await server.register(healthRoutes)
+    //     await server.register(news_analyses_route)
 
-        // this is not middlware but this will run when any controller or route get's error
-        await server.register(errorHandler)
-    }
-    catch (error) {
-        console.log("route error")
-    }
-
+    //     // this is not middlware but this will run when any controller or route get's error
+    //     await server.register(errorHandler)
+    // }
+    // catch (error) {
+    //     console.log("route error")
+    // }
+    
+    await Promise.all([
+    server.register(errorHandler), 
+    server.register(userRoutes),
+    server.register(healthRoutes),
+    server.register(news_analyses_route)
+    ])
+    
     return server
 }
