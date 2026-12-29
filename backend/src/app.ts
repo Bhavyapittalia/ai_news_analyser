@@ -5,6 +5,7 @@ import { ALLENVS } from './config/env.config.ts'
 import { APP_NAME, add, type User } from "@repo/shared" //node-monorepo setup
 import { healthRoutes } from './modules/health/health.route.ts'
 import errorHandler from './plugins/error.handler.ts'
+import errorHandler from './plugins/error.handler.ts'
 
 export const buildServer = async () => {
 
