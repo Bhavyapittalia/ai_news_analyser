@@ -4,6 +4,7 @@ import { news_analyses_route } from './modules/news_analyses/analyses.route.ts'
 import { ALLENVS } from './config/env.config.ts'
 import { APP_NAME, add, type User } from "@repo/shared" //node-monorepo setup
 import { healthRoutes } from './modules/health/health.route.ts'
+import errorHandler from './plugins/error.handler.ts'
 
 export const buildServer = async () => {
 
@@ -26,14 +27,20 @@ export const buildServer = async () => {
     console.log(user)
     console.log(ALLENVS)
 
-    try {
-        await server.register(userRoutes)
-        await server.register(healthRoutes)
-        await server.register(news_analyses_route)
-    }
-    catch (error) {
-        console.log("route error")
-    }
+    // try {
+    //     await server.register(userRoutes)
+    //     await server.register(news_analyses_route)
+    // }
+    // catch (error) {
+    //     console.log("route error")
+    // }
+    
+    await Promise.all([
+        server.register(errorHandler),   
+        server.register(userRoutes),
+        server.register(healthRoutes),
+        server.register(news_analyses_route)
+    ])
 
     return server
 }
